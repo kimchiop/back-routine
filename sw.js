@@ -1,4 +1,4 @@
-const CACHE = "back-routine-v4";
+const CACHE = "back-routine-v5";
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
