@@ -102,6 +102,57 @@ ol,ul{list-style:none;margin:0;padding:0}
 .item.checked .fig{background:transparent}
 button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.item{transition:background .2s}}
+.startbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:1.1rem;font-weight:700;padding:16px 18px;border:0;border-radius:14px;background:var(--spruce);color:var(--surface);cursor:pointer}
+:root[data-theme="dark"] .startbtn{color:#0F1517}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .startbtn{color:#0F1517}}
+.startbtn svg{width:20px;height:20px}
+.movelist{margin-top:12px}
+.movelist summary{cursor:pointer;color:var(--muted);font-size:.93rem;padding:6px 2px;list-style:none}
+.movelist summary::-webkit-details-marker{display:none}
+.movelist summary::before{content:"▸ ";color:var(--spruce)}
+.movelist[open] summary::before{content:"▾ "}
+.movelist ol{margin-top:6px}
+.pl{position:fixed;inset:0;z-index:50;background:var(--bg);display:none;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px calc(env(safe-area-inset-bottom,0px) + 14px)}
+.pl.open{display:flex}
+.pl-in{width:100%;max-width:560px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}
+.pl-top{display:flex;align-items:center;gap:10px}
+.pl-top .lbl{flex:1;text-align:center;font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--muted);text-transform:uppercase}
+.pl-icon{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;flex:none}
+.pl-icon svg{width:20px;height:20px}
+.pl-bar{height:6px;border-radius:3px;background:var(--line);margin:12px 0 4px;overflow:hidden}
+.pl-bar i{display:block;height:100%;width:0;background:var(--spruce);border-radius:3px}
+.pl-total{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem;font-variant-numeric:tabular-nums}
+.pl-fig{flex:1;min-height:150px;display:flex;align-items:center;justify-content:center;position:relative}
+.pl-fig svg{width:100%;max-height:100%;overflow:visible}
+.pl-fig svg path{fill:none;stroke-width:7.5;stroke-linecap:round;stroke-linejoin:round}
+.pl-chip{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:var(--amber);color:var(--surface);font-weight:700;padding:6px 16px;border-radius:999px;font-size:.95rem;white-space:nowrap;opacity:0;transition:none}
+:root[data-theme="dark"] .pl-chip{color:#131A1C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-chip{color:#131A1C}}
+.pl-kick{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--spruce);margin:0}
+.pl-name{font-family:"Bricolage Grotesque","Atkinson Hyperlegible",system-ui,sans-serif;font-size:1.75rem;line-height:1.1;margin:2px 0 0}
+.pl-cue{color:var(--muted);margin:4px 0 0;min-height:1.5em}
+.pl-row{display:flex;align-items:center;gap:16px;margin-top:12px}
+.pl-ring{position:relative;width:118px;height:118px;flex:none}
+.pl-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.pl-ring .tr{fill:none;stroke:var(--line);stroke-width:10}
+.pl-ring .ar{fill:none;stroke:var(--spruce);stroke-width:10;stroke-linecap:round;stroke-dasharray:314.16;stroke-dashoffset:314.16}
+.pl.resting .pl-ring .ar{stroke:var(--amber)}
+.pl-num{position:absolute;inset:0;display:grid;place-items:center;font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pl-meta{flex:1;min-width:0}
+.pl-reps{font-weight:700;font-size:1.15rem;font-variant-numeric:tabular-nums}
+.pl-next{color:var(--muted);font-size:.9rem;margin-top:4px}
+.pl-ctrl{display:flex;justify-content:center;align-items:center;gap:22px;margin-top:16px}
+.pl-ctrl .pl-icon{width:54px;height:54px}
+.pl-ctrl .pl-play{width:72px;height:72px;background:var(--spruce);border:0;color:var(--surface)}
+:root[data-theme="dark"] .pl-ctrl .pl-play{color:#0F1517}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pl-ctrl .pl-play{color:#0F1517}}
+.pl-ctrl .pl-play svg{width:28px;height:28px}
+.pl-done{display:none;text-align:center;padding:20px 0}
+.pl.finished .pl-done{display:block}
+.pl.finished .pl-live{display:none}
+.pl-done h2{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-size:2rem;margin:0 0 6px}
+.pl-done p{color:var(--muted);margin:0 0 18px}
+@media (max-height:640px){.pl-name{font-size:1.4rem}.pl-ring{width:96px;height:96px}.pl-num{font-size:2.1rem}.pl-ctrl .pl-play{width:60px;height:60px}}
 </style>
 </head>
 <body>
@@ -130,8 +181,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
   </section>
 
   <section>
-    <div class="sec-head"><h2>Main session</h2><span>about 15 min</span></div>
-    <ol id="main"></ol>
+    <div class="sec-head"><h2>Main session</h2><span id="mainLen">follow-along</span></div>
+    <button class="startbtn" id="startPlay"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M6 4l10 6-10 6z"/></svg>Start follow-along</button>
+    <p class="hint">Plays every move with a demo, timers, rep counts and 10 s rests. Each move ticks off when you finish it.</p>
+    <details class="movelist"><summary>Show moves to tick off by hand</summary><ol id="main"></ol></details>
   </section>
 
   <section>
@@ -154,6 +207,38 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--amber);outline-
 
   <div class="foot"><span id="sync"></span><button class="linkbtn" id="reset">Clear today</button></div>
 </main>
+<div class="pl" id="pl" role="dialog" aria-modal="true" aria-label="Follow-along main session">
+  <div class="pl-in">
+    <div class="pl-top">
+      <button class="pl-icon" id="plClose" aria-label="Close follow-along"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      <div class="lbl" id="plLbl">Get ready</div>
+      <button class="pl-icon" id="plSound" aria-label="Sound on" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8v4h3l4 3V5L6 8H3z"/><path id="plWave" d="M13 7.5a3.5 3.5 0 010 5M15.5 5a7 7 0 010 10"/></svg></button>
+    </div>
+    <div class="pl-bar"><i id="plBar"></i></div>
+    <div class="pl-total"><span id="plEl">0:00</span><span id="plLeft">-0:00</span></div>
+    <div class="pl-live" style="display:contents">
+      <div class="pl-fig"><div class="pl-chip" id="plChip">Switch sides</div><svg viewBox="0 0 200 120" aria-hidden="true">
+        <ellipse cx="100" cy="108" rx="96" ry="6" style="fill:color-mix(in srgb, var(--ink) 8%, transparent)"/>
+        <rect x="6" y="102.5" width="188" height="5" rx="2.5" style="fill:color-mix(in srgb, var(--spruce) 70%, var(--bg))"/>
+        <g id="plBody"><path id="plA2" style="stroke:color-mix(in srgb, var(--ink) 40%, var(--bg))"/><path id="plL2" style="stroke:color-mix(in srgb, var(--ink) 40%, var(--bg))"/><path id="plT" style="stroke:var(--ink)"/><path id="plL1" style="stroke:var(--ink)"/><path id="plA1" style="stroke:var(--ink)"/><circle id="plHead" r="8.5" style="fill:var(--ink)"/></g>
+      </svg></div>
+      <p class="pl-kick" id="plKick">Get ready</p>
+      <h2 class="pl-name" id="plName">Cat-cow</h2>
+      <p class="pl-cue" id="plCue">Get into position</p>
+      <div class="pl-row">
+        <div class="pl-ring"><svg viewBox="0 0 120 120"><circle class="tr" cx="60" cy="60" r="50"/><circle class="ar" id="plArc" cx="60" cy="60" r="50"/></svg><div class="pl-num" id="plNum">5</div></div>
+        <div class="pl-meta"><div class="pl-reps" id="plReps"></div><div class="pl-next" id="plNext"></div></div>
+      </div>
+    </div>
+    <div class="pl-done"><h2>Session done</h2><p>All moves are ticked off for today. Log your pain level when you’re ready.</p><button class="startbtn" id="plFinish">Back to checklist</button></div>
+    <div class="pl-ctrl pl-live">
+      <button class="pl-icon" id="plPrev" aria-label="Previous step"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M5 4h2v12H5zM16 4v12L8 10z"/></svg></button>
+      <button class="pl-icon pl-play" id="plPlay" aria-label="Pause"><svg viewBox="0 0 20 20" fill="currentColor" id="plPlayIco"><path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/></svg></button>
+      <button class="pl-icon" id="plNextBtn" aria-label="Skip to next step"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M13 4h2v12h-2zM4 4v12l8-6z"/></svg></button>
+    </div>
+  </div>
+</div>
+
 
 <script>
 const BREAK_TARGET = 8;
@@ -336,6 +421,8 @@ function render(){
     list.forEach(it => renderItem(it, d, host));
   }
 
+  const ml = document.getElementById("mainLen");
+  if(ml && typeof PL !== "undefined") ml.textContent = "about " + Math.round(PL.length(state.phase)/60) + " min, follow-along";
   // spine
   const spine = document.getElementById("spine"); spine.textContent = "";
   const total = totalItems();
@@ -384,6 +471,242 @@ document.getElementById("reset").onclick = () => {
   if(!confirm("Clear today’s checkmarks, breaks and pain entry?")) return;
   state.days[todayKey()] = {done:[], breaks:0, pain:null}; save(); render();
 };
+
+/* ---------- follow-along player ---------- */
+const PL = (() => {
+  const o = (a, b) => Object.assign({}, a, b);
+  const sup = { h:[30,94], n:[44,98], p:[92,98], e1:[64,101], w1:[84,101], e2:[62,100], w2:[82,100], k1:[114,76], f1:[130,101], k2:[112,77], f2:[128,101] };
+  const quad = { h:[45,56], n:[60,62], b:[90,62], p:[120,62], e1:[61,82], w1:[62,101], e2:[57,82], w2:[58,101], k1:[122,101], f1:[152,101], k2:[118,101], f2:[148,101] };
+  const bug = o(sup, { e1:[46,78], w1:[48,56], e2:[44,78], w2:[46,56], k1:[94,72], f1:[118,72], k2:[92,73], f2:[116,73] });
+  const kneel = { h:[102,22], n:[100,36], p:[100,72], e1:[112,54], w1:[128,70], e2:[110,55], w2:[126,71], k1:[130,72], f1:[134,101], k2:[80,101], f2:[54,101] };
+  const side = { h:[36,72], n:[50,80], p:[108,98], e1:[50,101], w1:[76,101], e2:[74,88], w2:[98,96], k1:[146,100], f1:[164,84], k2:[144,101], f2:[162,86] };
+  const sideFull = o(side, { k1:[140,100], f1:[170,101], k2:[138,101], f2:[168,102] });
+  const stand = { h:[100,14], n:[100,28], p:[100,62], k1:[103,82], f1:[102,101], k2:[98,82], f2:[97,101], e1:[103,46], w1:[105,62], e2:[99,46], w2:[98,62] };
+  const sup1 = o(sup, { k2:[124,90], f2:[154,86] });
+  const P = {
+    sup, quad, bug, kneel, side, sideFull, stand, sup1,
+    cat: o(quad, { b:[90,46], h:[50,72] }), cow: o(quad, { b:[90,76], h:[42,47] }),
+    fig4A: o(sup, { f2:[112,78], k2:[136,88] }),
+    fig4B: o(sup, { k1:[90,70], f1:[112,64], f2:[92,72], k2:[120,82], e1:[66,86], w1:[88,74], e2:[64,86], w2:[86,74] }),
+    k2c: o(sup, { k1:[84,70], f1:[106,72], k2:[82,71], f2:[104,73], e1:[64,84], w1:[84,72], e2:[62,85], w2:[82,73] }),
+    lunge: o(kneel, { h:[111,25], n:[108,39], p:[110,77], e1:[122,57], w1:[138,73], e2:[120,58], w2:[136,74], k1:[141,75] }),
+    bridge: o(sup, { p:[100,72], k1:[120,70], k2:[118,71] }),
+    bridge1: o(sup, { p:[100,72], k1:[120,70], k2:[128,64], f2:[158,56] }),
+    birdA: o(quad, { e1:[40,58], w1:[18,56], k2:[146,60], f2:[178,58] }),
+    birdB: o(quad, { e2:[40,58], w2:[18,56], k1:[146,60], f1:[178,58] }),
+    bugA: o(bug, { e1:[24,94], w1:[6,96], k2:[124,90], f2:[156,96] }), bugB: o(bug, { e2:[24,94], w2:[6,96], k1:[124,90], f1:[156,96] }),
+    plank: o(side, { h:[36,64], n:[50,74], p:[100,88], e2:[74,70], w2:[96,84] }),
+    plankFull: { h:[36,64], n:[50,74], p:[105,86], e1:[50,101], w1:[76,101], e2:[74,70], w2:[100,82], k1:[138,94], f1:[170,101], k2:[136,95], f2:[168,102] },
+    hinge: o(stand, { h:[126,32], n:[114,38], p:[86,60], k1:[100,82], k2:[96,82], e1:[116,56], w1:[118,72], e2:[113,57], w2:[115,73] }),
+  };
+  const KEYS = ['h','n','p','e1','w1','e2','w2','k1','f1','k2','f2','b'];
+  const mid = (A) => [(A.n[0] + A.p[0]) / 2, (A.n[1] + A.p[1]) / 2];
+  const mix = (A, B, f) => { const r = {}; for (const k of KEYS) { const a = A[k] || mid(A), b = B[k] || mid(B); r[k] = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]; } return r; };
+  const c01 = (x) => Math.max(0, Math.min(1, x));
+  const seg = (t, a, b) => c01((t - a) / (b - a));
+  const eio = (x) => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+
+  // Move styles. Each returns {dur, at(lt) -> {pose, cue, reps}}.
+  function hold(A, B, secs, cue) {
+    return { dur: secs, at(lt) {
+      const f = eio(seg(lt, 0.3, 2)) * (1 - eio(seg(lt, secs - 1.3, secs - 0.2)));
+      const pose = mix(A, B, f), br = Math.sin(lt * 2 * Math.PI / 4) * f, b = pose.b;
+      pose.b = [b[0], b[1] - 0.8 * br];
+      return { pose, cue: lt < 2 ? 'Ease into it' : lt > secs - 1.3 ? 'Ease out' : cue, reps: '' };
+    } };
+  }
+  function reps(n, A, Bs, t, cues) {
+    const R = t[0] + t[1] + t[2] + t[3];
+    return { dur: n * R, at(lt) {
+      const k = Math.min(n - 1, Math.floor(lt / R)), ph = lt - k * R; let f = 0, cue = cues[3];
+      if (ph < t[0]) { f = eio(ph / t[0]); cue = cues[0]; }
+      else if (ph < t[0] + t[1]) { f = 1; cue = cues[1]; }
+      else if (ph < t[0] + t[1] + t[2]) { f = 1 - eio((ph - t[0] - t[1]) / t[2]); cue = cues[2]; }
+      return { pose: mix(A, Bs[k % Bs.length], f), cue, reps: 'Rep ' + (k + 1) + ' of ' + n };
+    } };
+  }
+  function catcow(n) {
+    return { dur: n * 6, at(lt) {
+      const k = Math.min(n - 1, Math.floor(lt / 6)), p = (lt - k * 6) / 6;
+      const f = (1 - Math.cos(2 * Math.PI * p)) / 2; // 0 → 1 (cat at 3 s) → 0
+      let pose = p < .5 ? mix(P.cow, P.cat, f) : mix(P.cow, P.cat, f);
+      pose = mix(P.quad, pose, eio(seg(lt, 0, 1)));
+      return { pose, cue: p < .5 ? 'Round your back up, tuck your chin' : 'Let it sag gently, look forward', reps: 'Rep ' + (k + 1) + ' of ' + n };
+    } };
+  }
+
+  // Per-phase recipe: [id, sets, sides, startPose, style factory]
+  function recipe(ph) {
+    const bridgeN = ph === 2 ? 12 : 10, birdN = ph === 1 ? 8 : 10, birdH = ph === 1 ? 3 : 5, bugN = ph === 1 ? 6 : 10;
+    const plankS = ph === 1 ? 15 : ph === 2 ? 25 : 30;
+    const R = {
+      cat: { sets:1, sides:1, start:P.quad, make: () => catcow(10) },
+      fig4: { sets:2, sides:2, start:P.fig4A, make: () => hold(P.fig4A, P.fig4B, 30, 'Pull the bottom leg toward you, breathe') },
+      k2c: { sets:2, sides:1, start:P.sup, make: () => hold(P.sup, P.k2c, 30, 'Hug both knees in, head stays down') },
+      hipf: { sets:2, sides:2, start:P.kneel, make: () => hold(P.kneel, P.lunge, 30, 'Tuck your pelvis, shift forward') },
+      bridge: ph === 3
+        ? { sets:2, sides:2, start:P.sup1, make: () => reps(8, P.sup1, [P.bridge1], [1, 1.5, 1.2, 0.3], ['Lift, hips level', 'Hold', 'Lower slowly', 'Reset']) }
+        : { sets: ph === 2 ? 3 : 2, sides:1, start:P.sup, make: () => reps(bridgeN, P.sup, [P.bridge], [1, 2, 1, 0.2], ['Squeeze and lift', 'Hold at the top', 'Lower slowly', 'Reset']) },
+      bird: { sets: ph === 3 ? 3 : 2, sides:1, start:P.quad, make: () => reps(birdN * 2, P.quad, [P.birdA, P.birdB], [1, birdH, 1, 0.3], ['Reach opposite arm and leg', 'Hold, back flat', 'Back to start', 'Switch']) },
+      deadbug: { sets: ph === 3 ? 3 : 2, sides:1, start:P.bug, make: () => reps(bugN * 2, P.bug, [P.bugA, P.bugB], [1.5, 0.6, 1.3, 0.2], ['Lower opposite arm and leg, slowly', 'Back stays pressed down', 'Bring them back', 'Switch']) },
+      splank: { sets:2, sides:2, start: ph === 3 ? P.sideFull : P.side, make: () => ph === 3 ? hold(P.sideFull, P.plankFull, plankS, 'Hips up, body in a straight line') : hold(P.side, P.plank, plankS, 'Hips up, knees to shoulders in a line') },
+      hinge: { sets:2, sides:1, start:P.stand, make: () => reps(10, P.stand, [P.hinge], [2, 0.4, 1.6, 0.2], ['Push hips back, back flat', 'Feel the hamstrings', 'Stand tall', 'Reset']) },
+    };
+    return R;
+  }
+
+  function build(ph) {
+    const items = mainFor(ph), R = recipe(ph), segs = [];
+    let t = 0;
+    const push = (s) => { s.t0 = t; t += s.dur; segs.push(s); };
+    push({ kind:'prep', dur:6, name:items[0].name, pose:R[items[0].id].start, next:'', move:0 });
+    items.forEach((it, mi) => {
+      const r = R[it.id]; if (!r) return;
+      for (let s = 0; s < r.sets; s++) {
+        for (let sd = 0; sd < r.sides; sd++) {
+          const st = r.make();
+          push({ kind:'work', id:it.id, name:it.name, move:mi, set:s, sets:r.sets, side:sd, sides:r.sides, dur:st.dur, at:st.at, last: s === r.sets - 1 && sd === r.sides - 1 });
+          if (sd < r.sides - 1) push({ kind:'switch', dur:5, name:it.name, move:mi, pose:r.start, flip: 1 });
+        }
+        if (s < r.sets - 1) push({ kind:'rest', dur:10, name:it.name, move:mi, pose:r.start, flip: 0, title:'Rest', next:'Next: set ' + (s + 2) + ' of ' + r.sets });
+      }
+      const nx = items[mi + 1];
+      if (nx && R[nx.id]) push({ kind:'rest', dur:10, name:nx.name, move:mi + 1, pose:R[nx.id].start, flip: 0, title:'Rest', next:'Next up: ' + nx.name });
+    });
+    return { segs, total: t, count: items.length, items };
+  }
+
+  /* ---- UI ---- */
+  const $ = (id) => document.getElementById(id);
+  const el = { pl:$('pl'), lbl:$('plLbl'), bar:$('plBar'), elT:$('plEl'), left:$('plLeft'), chip:$('plChip'), body:$('plBody'),
+    a2:$('plA2'), l2:$('plL2'), t:$('plT'), l1:$('plL1'), a1:$('plA1'), head:$('plHead'), kick:$('plKick'), name:$('plName'),
+    cue:$('plCue'), arc:$('plArc'), num:$('plNum'), reps:$('plReps'), next:$('plNext'), play:$('plPlay'), ico:$('plPlayIco'), wave:$('plWave'), snd:$('plSound') };
+  let prog = null, T = 0, playing = false, last = 0, raf = 0, segIdx = -1, lastSec = -1, sound = true, ac = null, lock = null;
+  try { sound = localStorage.getItem('back-routine-sound') !== 'off'; } catch (e) {}
+
+  const fmtT = (s) => { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); };
+  const f2 = (v) => v[0].toFixed(2) + ' ' + v[1].toFixed(2);
+  function draw(Pz, flip) {
+    const b = Pz.b || mid(Pz);
+    el.a2.setAttribute('d', 'M' + f2(Pz.n) + 'L' + f2(Pz.e2) + 'L' + f2(Pz.w2));
+    el.l2.setAttribute('d', 'M' + f2(Pz.p) + 'L' + f2(Pz.k2) + 'L' + f2(Pz.f2));
+    el.t.setAttribute('d', 'M' + f2(Pz.n) + 'Q' + f2(b) + ' ' + f2(Pz.p));
+    el.l1.setAttribute('d', 'M' + f2(Pz.p) + 'L' + f2(Pz.k1) + 'L' + f2(Pz.f1));
+    el.a1.setAttribute('d', 'M' + f2(Pz.n) + 'L' + f2(Pz.e1) + 'L' + f2(Pz.w1));
+    el.head.setAttribute('cx', Pz.h[0].toFixed(2)); el.head.setAttribute('cy', Pz.h[1].toFixed(2));
+    el.body.setAttribute('transform', flip ? 'translate(200 0) scale(-1 1)' : '');
+  }
+  function beep(freq, dur, vol) {
+    if (!sound) return;
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const o = ac.createOscillator(), g = ac.createGain(), n = ac.currentTime;
+      o.type = 'sine'; o.frequency.value = freq; o.connect(g); g.connect(ac.destination);
+      g.gain.setValueAtTime(0.0001, n); g.gain.exponentialRampToValueAtTime(vol || 0.18, n + 0.015); g.gain.exponentialRampToValueAtTime(0.0001, n + dur);
+      o.start(n); o.stop(n + dur + 0.05);
+    } catch (e) {}
+  }
+  const chime = () => { beep(660, 0.25); setTimeout(() => beep(990, 0.4), 140); };
+  function findSeg(t) { const s = prog.segs; let i = 0; while (i < s.length - 1 && t >= s[i].t0 + s[i].dur) i++; return i; }
+
+  function complete(mi) {
+    const it = prog.items[mi]; if (!it) return;
+    const d = dayOf(todayKey());
+    if (!d.done.includes(it.id)) { d.done.push(it.id); save(); render(); }
+  }
+
+  function show() {
+    const i = findSeg(T), s = prog.segs[i], lt = T - s.t0, secLeft = Math.ceil(s.dur - lt - 1e-6);
+    if (i !== segIdx) {
+      // Crossing a segment boundary: tick off the move just finished, sound the start.
+      if (segIdx >= 0 && i > segIdx) for (let j = segIdx; j < i; j++) { const q = prog.segs[j]; if (q.kind === 'work' && q.last) complete(q.move); }
+      if (playing) { if (s.kind === 'work') chime(); else if (s.kind === 'switch') beep(520, 0.35); else beep(440, 0.3, 0.12); }
+      segIdx = i; lastSec = -1;
+    }
+    if (playing && secLeft !== lastSec) { if (secLeft <= 3 && secLeft >= 1 && lt > 0.3) beep(880, 0.09, 0.14); lastSec = secLeft; }
+    const total = prog.total;
+    el.bar.style.width = (100 * T / total).toFixed(2) + '%';
+    el.elT.textContent = fmtT(T); el.left.textContent = '-' + fmtT(total - T);
+    el.num.textContent = String(Math.max(0, secLeft));
+    el.arc.style.strokeDashoffset = (314.16 * (1 - c01(lt / s.dur))).toFixed(1);
+    el.pl.classList.toggle('resting', s.kind !== 'work');
+    const mv = 'Move ' + (s.move + 1) + ' of ' + prog.count;
+    if (s.kind === 'work') {
+      const r = s.at(lt);
+      draw(r.pose, s.side === 1);
+      el.lbl.textContent = mv;
+      el.kick.textContent = (s.sets > 1 ? 'Set ' + (s.set + 1) + ' of ' + s.sets : 'Go') + (s.sides > 1 ? ' · ' + (s.side ? 'Second side' : 'First side') : '');
+      el.name.textContent = s.name; el.cue.textContent = r.cue; el.reps.textContent = r.reps;
+      const nx = prog.segs[i + 1];
+      el.next.textContent = nx ? (nx.kind === 'switch' ? 'Then: switch sides' : nx.kind === 'rest' ? 'Then: 10 s rest' : '') : 'Last one!';
+      el.pl.querySelector('.pl-fig svg').style.opacity = 1;
+      el.chip.style.opacity = 0;
+    } else {
+      const br = (1 - Math.cos(2 * Math.PI * lt / 5)) / 2, Pz = mix(s.pose, s.pose, 0), b = Pz.b;
+      Pz.b = [b[0], b[1] - 0.6 * br];
+      draw(Pz, s.flip && s.kind === 'switch');
+      el.pl.querySelector('.pl-fig svg').style.opacity = (s.kind === 'switch' ? 0.85 : 0.55).toString();
+      el.chip.style.opacity = s.kind === 'switch' ? 1 : 0;
+      el.lbl.textContent = s.kind === 'prep' ? 'Get ready' : mv;
+      el.kick.textContent = s.kind === 'switch' ? 'Switch sides' : s.kind === 'prep' ? 'Starting in' : 'Rest';
+      el.name.textContent = s.kind === 'rest' ? (s.next.startsWith('Next up') ? 'Rest, then ' + s.name : 'Rest') : s.name;
+      el.cue.textContent = s.kind === 'switch' ? 'Get set on the other side' : s.kind === 'prep' ? 'Get into position on your mat' : (lt % 5 < 2.5 ? 'Breathe in' : 'Breathe out');
+      el.reps.textContent = ''; el.next.textContent = s.next || '';
+    }
+    if (T >= total) finish();
+  }
+  function loop(now) {
+    if (!playing) return;
+    T = Math.min(prog.total, T + Math.min(0.25, (now - last) / 1000)); last = now;
+    show();
+    if (playing) raf = requestAnimationFrame(loop);
+  }
+  function setPlaying(p) {
+    playing = p; cancelAnimationFrame(raf);
+    el.ico.innerHTML = p ? '<path d="M5 4h3.5v12H5zM11.5 4H15v12h-3.5z"/>' : '<path d="M6 4l10 6-10 6z"/>';
+    el.play.setAttribute('aria-label', p ? 'Pause' : 'Play');
+    if (p) { last = performance.now(); raf = requestAnimationFrame(loop); wake(true); } else wake(false);
+  }
+  async function wake(on) {
+    try {
+      if (on && 'wakeLock' in navigator && !lock) { lock = await navigator.wakeLock.request('screen'); lock.addEventListener('release', () => { lock = null; }); }
+      if (!on && lock) { await lock.release(); lock = null; }
+    } catch (e) { lock = null; }
+  }
+  function finish() {
+    setPlaying(false);
+    for (const q of prog.segs) if (q.kind === 'work' && q.last) complete(q.move);
+    el.pl.classList.add('finished'); chime();
+  }
+  function jump(i) {
+    i = Math.max(0, Math.min(prog.segs.length - 1, i));
+    T = prog.segs[i].t0 + 0.001; segIdx = i; lastSec = -1; show();
+  }
+  function open() {
+    prog = build(state.phase); T = 0; segIdx = -1;
+    el.pl.classList.remove('finished'); el.pl.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch (e) {}
+    show(); setPlaying(true);
+  }
+  function close() { setPlaying(false); el.pl.classList.remove('open'); document.body.style.overflow = ''; }
+  function setSound(on) {
+    sound = on; el.snd.setAttribute('aria-pressed', String(on)); el.snd.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
+    el.wave.style.display = on ? '' : 'none';
+    try { localStorage.setItem('back-routine-sound', on ? 'on' : 'off'); } catch (e) {}
+  }
+  setSound(sound);
+  $('startPlay').onclick = open;
+  $('plClose').onclick = close;
+  $('plFinish').onclick = close;
+  el.play.onclick = () => { if (T >= prog.total) return; setPlaying(!playing); };
+  $('plPrev').onclick = () => { const i = findSeg(T); jump(T - prog.segs[i].t0 > 2 ? i : i - 1); };
+  $('plNextBtn').onclick = () => { const i = findSeg(T); if (i >= prog.segs.length - 1) { T = prog.total; show(); } else jump(i + 1); };
+  el.snd.onclick = () => setSound(!sound);
+  document.addEventListener('keydown', (e) => { if (!el.pl.classList.contains('open')) return; if (e.key === 'Escape') close(); if (e.key === ' ') { e.preventDefault(); el.play.click(); } });
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && playing) wake(true); });
+  return { length: (ph) => build(ph).total };
+})();
 
 /* ---------- load ---------- */
 try{
